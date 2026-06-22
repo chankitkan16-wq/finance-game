@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>Master of Finance 💸 | เกมงบการเงินส่วนบุคคล</title>
   
   <!-- Tailwind CSS -->
@@ -19,9 +19,10 @@
     @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap');
     body {
       font-family: 'Sarabun', sans-serif;
+      -webkit-tap-highlight-color: transparent; /* ป้องกันแถบสีฟ้ากระพริบตอนสัมผัสบน iOS/Android */
     }
     @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(20px); }
+      from { opacity: 0; transform: translateY(15px); }
       to { opacity: 1; transform: translateY(0); }
     }
     @keyframes fadeIn {
@@ -29,14 +30,14 @@
       to { opacity: 1; }
     }
     .animate-fade-in-up {
-      animation: fadeInUp 0.4s ease-out forwards;
+      animation: fadeInUp 0.35s ease-out forwards;
     }
     .animate-fade-in {
-      animation: fadeIn 0.3s ease-out forwards;
+      animation: fadeIn 0.25s ease-out forwards;
     }
   </style>
 </head>
-<body class="bg-gradient-to-br from-indigo-900 via-purple-800 to-pink-800 min-h-screen">
+<body class="bg-gradient-to-br from-indigo-900 via-purple-800 to-pink-800 min-h-screen selection:bg-pink-500 selection:text-white">
 
   <div id="root"></div>
 
@@ -213,7 +214,6 @@
       }
     ];
 
-    // --- ส่วนประกอบไอคอน SVG เพื่อตัดปัญหา React render ชนกับ Lucide JS DOM replacement ---
     const Icon = ({ name, className = "w-5 h-5" }) => {
       switch(name) {
         case 'volume-2':
@@ -652,79 +652,85 @@
       else message = "ต้องพยายามอีกนิด! เริ่มวางแผนการเงินตั้งแต่วันนี้นะ ✌️";
 
       return (
-        <div className="min-h-screen bg-gradient-to-br from-indigo-900 via-purple-800 to-pink-800 font-sans selection:bg-pink-500 selection:text-white flex flex-col">
+        <div className="min-h-screen bg-gradient-to-br from-indigo-900 via-purple-800 to-pink-800 font-sans selection:bg-pink-500 selection:text-white flex flex-col justify-between">
+          
           {/* Header */}
-          <div className="flex justify-end p-4">
+          <div className="flex justify-end p-4 z-10">
+            {}
             <button 
               onClick={toggleSound}
-              className="bg-white/10 hover:bg-white/20 p-3 rounded-full text-white backdrop-blur-md transition-colors border border-white/20"
+              className="bg-white/10 hover:bg-white/20 active:scale-95 p-3 rounded-full text-white backdrop-blur-md transition-all border border-white/20 min-w-[48px] min-h-[48px] flex items-center justify-center shadow-lg"
+              aria-label="Toggle Sound"
             >
               {soundEnabled ? <Icon name="volume-2" className="w-6 h-6" /> : <Icon name="volume-x" className="w-6 h-6" />}
             </button>
           </div>
 
-          {/* Main Content */}
-          <div className="flex-1 flex items-center justify-center overflow-hidden">
+          {/* Main Content (Scroll Container for Safe Mobile Flow) */}
+          <div className="flex-1 w-full px-4 sm:px-6 md:px-8 py-2 max-w-4xl mx-auto flex flex-col justify-center">
+            
+            {/* SCREEN 1: Start Screen & Register Form */}
             {gameState === 'start' && (
-              <div className="flex flex-col items-center justify-center w-full max-w-lg mx-auto p-4 animate-fade-in">
-                <div className="w-full bg-white/10 p-8 rounded-3xl shadow-2xl backdrop-blur-md border border-white/20 transform transition-all">
-                  <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-2 text-center drop-shadow-lg flex items-center justify-center gap-2">
+              <div className="w-full max-w-md mx-auto my-4 p-1 animate-fade-in">
+                <div className="w-full bg-white/10 p-6 sm:p-8 rounded-3xl shadow-2xl backdrop-blur-md border border-white/20 transform transition-all">
+                  <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-2 text-center drop-shadow-lg flex items-center justify-center gap-2">
                     Master of Finance 💸
                   </h1>
-                  <p className="text-sm md:text-base text-indigo-100 mb-6 text-center font-light">
+                  <p className="text-xs sm:text-sm text-indigo-100 mb-6 text-center font-light leading-relaxed">
                     บทที่ 2: เจาะลึกงบการเงินส่วนบุคคล<br/>(กรุณาลงทะเบียนข้อมูลเพื่อบันทึกผลการเข้าเรียน)
                   </p>
 
                   <form onSubmit={handleStartRegister} className="space-y-4">
                     <div>
-                      <label className="block text-white text-xs font-semibold mb-1.5 flex items-center gap-1">
-                        <Icon name="user" className="w-4 h-4" /> ชื่อจริง (First Name)
+                      <label className="block text-white text-xs font-semibold mb-1.5 flex items-center gap-1.5">
+                        <Icon name="user" className="w-4 h-4 text-pink-300" /> ชื่อจริง (First Name)
                       </label>
                       <input 
                         type="text" 
                         value={studentName}
                         onChange={(e) => setStudentName(e.target.value)}
-                        className="w-full bg-white/20 border border-white/30 text-white rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-pink-500 placeholder-indigo-200"
+                        className="w-full bg-white/20 border border-white/30 text-white rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-pink-500 placeholder-indigo-200 text-base"
                         placeholder="กรอกชื่อจริงของคุณ"
                         required
                       />
                     </div>
 
                     <div>
-                      <label className="block text-white text-xs font-semibold mb-1.5 flex items-center gap-1">
-                        <Icon name="user" className="w-4 h-4" /> นามสกุล (Last Name)
+                      <label className="block text-white text-xs font-semibold mb-1.5 flex items-center gap-1.5">
+                        <Icon name="user" className="w-4 h-4 text-pink-300" /> นามสกุล (Last Name)
                       </label>
                       <input 
                         type="text" 
                         value={studentLastName}
                         onChange={(e) => setStudentLastName(e.target.value)}
-                        className="w-full bg-white/20 border border-white/30 text-white rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-pink-500 placeholder-indigo-200"
+                        className="w-full bg-white/20 border border-white/30 text-white rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-pink-500 placeholder-indigo-200 text-base"
                         placeholder="กรอกนามสกุลของคุณ"
                         required
                       />
                     </div>
 
                     <div>
-                      <label className="block text-white text-xs font-semibold mb-1.5 flex items-center gap-1">
-                        <Icon name="hash" className="w-4 h-4" /> รหัสนักศึกษา (Student ID)
+                      <label className="block text-white text-xs font-semibold mb-1.5 flex items-center gap-1.5">
+                        <Icon name="hash" className="w-4 h-4 text-pink-300" /> รหัสนักศึกษา (Student ID)
                       </label>
                       <input 
                         type="text" 
+                        inputMode="numeric"
                         value={studentId}
                         onChange={(e) => setStudentId(e.target.value)}
-                        className="w-full bg-white/20 border border-white/30 text-white rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-pink-500 placeholder-indigo-200"
+                        className="w-full bg-white/20 border border-white/30 text-white rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-pink-500 placeholder-indigo-200 text-base"
                         placeholder="เช่น 66XXXXXX"
                         required
                       />
                     </div>
 
                     {regError && (
-                      <p className="text-rose-300 text-sm font-semibold text-center mt-2">{regError}</p>
+                      <p className="text-rose-300 text-xs sm:text-sm font-semibold text-center mt-2 animate-pulse">{regError}</p>
                     )}
 
                     <button 
                       type="submit"
-                      className="flex items-center justify-center w-full bg-gradient-to-r from-pink-500 to-orange-400 hover:from-pink-600 hover:to-orange-500 text-white font-bold py-4 px-8 rounded-full shadow-xl transition-all duration-300 transform hover:-translate-y-1 mt-6"
+                      className="flex items-center justify-center w-full bg-gradient-to-r from-pink-500 to-orange-400 hover:from-pink-600 hover:to-orange-500 text-white font-bold py-3.5 px-6 rounded-full shadow-xl transition-all duration-300 transform active:scale-95 mt-6 min-h-[48px] text-base"
                     >
                       <Icon name="play" className="mr-2" /> ลงทะเบียน & เริ่มเล่นเกมส์!
                     </button>
@@ -733,39 +739,44 @@
               </div>
             )}
 
+            {/* SCREEN 2: Gameplay screen */}
             {gameState === 'playing' && (
-              <div className="flex flex-col h-full p-4 md:p-8 max-w-4xl mx-auto w-full overflow-y-auto animate-fade-in">
-                <div className="flex flex-col sm:flex-row justify-between items-center mb-6 gap-2 text-white font-semibold">
-                  <div className="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm text-sm">
+              <div className="flex flex-col w-full my-2 animate-fade-in">
+                
+                {/* Score & Student Header */}
+                <div className="flex flex-col sm:flex-row justify-between items-center mb-4 sm:mb-6 gap-2 text-white font-semibold w-full">
+                  <div className="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm text-xs sm:text-sm w-full sm:w-auto justify-center sm:justify-start">
                     <Icon name="user" className="w-4 h-4 text-pink-300" />
-                    <span>{studentName} {studentLastName} ({studentId})</span>
+                    <span className="truncate">{studentName} {studentLastName} ({studentId})</span>
                   </div>
-                  <div className="flex gap-2">
-                    <span className="bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm text-sm">
+                  <div className="flex gap-2 w-full sm:w-auto justify-center sm:justify-end">
+                    <span className="bg-white/10 px-3.5 py-1.5 rounded-full backdrop-blur-sm text-xs sm:text-sm">
                       คำถาม {currentQuestion + 1} / {questionsData.length}
                     </span>
-                    <span className="bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm text-sm">
+                    <span className="bg-white/10 px-3.5 py-1.5 rounded-full backdrop-blur-sm text-xs sm:text-sm">
                       คะแนน: {score}
                     </span>
                   </div>
                 </div>
 
-                <div className="bg-white/95 rounded-2xl p-6 shadow-xl mb-6 transform transition-all">
-                  <h2 className="text-xl md:text-2xl font-bold text-gray-800 leading-relaxed">
+                {/* Question Block */}
+                <div className="bg-white/95 rounded-2xl p-5 sm:p-6 shadow-xl mb-4 sm:mb-6 transform transition-all border border-indigo-100">
+                  <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-800 leading-relaxed">
                     {q?.question}
                   </h2>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                {/* Answers Options Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4 sm:mb-6">
                   {q?.options.map((option, index) => {
-                    let btnClass = "bg-white/85 text-gray-800 hover:bg-indigo-100 border-2 border-transparent";
+                    let btnClass = "bg-white/85 text-gray-800 hover:bg-indigo-50 border-2 border-transparent active:scale-[0.98]";
                     if (isAnswered) {
                       if (index === q.correct) {
-                        btnClass = "bg-green-500 text-white border-green-600 shadow-[0_0_15px_rgba(34,197,94,0.5)]";
+                        btnClass = "bg-green-500 text-white border-green-600 shadow-[0_0_15px_rgba(34,197,94,0.4)]";
                       } else if (index === selectedOption) {
                         btnClass = "bg-red-500 text-white border-red-600";
                       } else {
-                        btnClass = "bg-white/50 text-gray-500 opacity-50";
+                        btnClass = "bg-white/50 text-gray-400 opacity-60";
                       }
                     }
 
@@ -774,9 +785,9 @@
                         key={index}
                         onClick={() => handleAnswer(index)}
                         disabled={isAnswered}
-                        className={`p-4 rounded-xl text-left font-medium transition-all duration-300 flex items-start justify-between ${btnClass}`}
+                        className={`p-3.5 sm:p-4 rounded-xl text-left text-sm sm:text-base font-medium transition-all duration-200 flex items-center justify-between min-h-[50px] sm:min-h-[60px] cursor-pointer shadow-sm ${btnClass}`}
                       >
-                        <span>{option}</span>
+                        <span className="pr-2">{option}</span>
                         {isAnswered && index === q.correct && <Icon name="check-circle" className="text-white ml-2 flex-shrink-0" />}
                         {isAnswered && index === selectedOption && index !== q.correct && <Icon name="x-circle" className="text-white ml-2 flex-shrink-0" />}
                       </button>
@@ -784,29 +795,31 @@
                   })}
                 </div>
 
+                {/* Feedback Explain Card */}
                 {isAnswered && (
-                  <div className="bg-indigo-900/85 backdrop-blur-md rounded-2xl p-6 text-white mb-6 border-l-4 border-pink-500 animate-fade-in-up shadow-lg">
-                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-3">
-                      <h3 className="font-bold flex items-center text-pink-300">
+                  <div className="bg-indigo-900/90 backdrop-blur-md rounded-2xl p-5 text-white mb-6 border-l-4 border-pink-500 animate-fade-in-up shadow-lg">
+                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-3">
+                      <h3 className="font-bold flex items-center text-pink-300 text-sm sm:text-base">
                         <Icon name="book-open" className="mr-2 w-5 h-5" /> คำอธิบายจากบทเรียน
                       </h3>
                       
                       <button
                         onClick={handleAiDeepDive}
-                        className="flex items-center gap-1.5 bg-gradient-to-r from-pink-500 to-indigo-500 hover:from-pink-600 hover:to-indigo-600 text-white text-sm font-semibold py-1.5 px-3.5 rounded-full shadow-md transition-all transform hover:scale-105 active:scale-95"
+                        className="flex items-center gap-1.5 bg-gradient-to-r from-pink-500 to-indigo-500 hover:from-pink-600 hover:to-indigo-600 text-white text-xs font-bold py-2 px-4 rounded-full shadow-md transition-all transform active:scale-95 min-h-[40px] sm:min-h-0"
                       >
-                        <Icon name="sparkles" className="animate-pulse w-4 h-4" />
+                        <Icon name="sparkles" className="animate-pulse w-3.5 h-3.5" />
                         <span>✨ ถาม AI เจาะลึกหัวข้อนี้</span>
                       </button>
                     </div>
-                    <p className="leading-relaxed text-slate-100">{q?.explanation}</p>
+                    <p className="leading-relaxed text-xs sm:text-sm text-slate-100 font-light">{q?.explanation}</p>
                   </div>
                 )}
 
+                {/* Action button for next step */}
                 {isAnswered && (
                   <button
                     onClick={nextQuestion}
-                    className="mt-auto bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-bold py-4 px-8 rounded-full shadow-lg transition-all mx-auto block w-full md:w-1/2"
+                    className="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-bold py-3.5 px-8 rounded-full shadow-lg transition-all mx-auto block w-full sm:w-1/2 text-center text-base min-h-[48px] active:scale-95"
                   >
                     {currentQuestion + 1 === questionsData.length ? 'ดูผลคะแนนและสรุป' : 'คำถามถัดไป'}
                   </button>
@@ -814,63 +827,73 @@
               </div>
             )}
 
+            {/* SCREEN 3: Result & Summary screen */}
             {gameState === 'result' && (
-              <div className="flex flex-col h-full p-4 md:p-8 max-w-4xl mx-auto w-full overflow-y-auto pb-20 animate-fade-in">
-                <div className="bg-white/20 backdrop-blur-lg rounded-3xl p-8 text-center text-white border border-white/30 shadow-2xl mb-8">
-                  <Icon name="award" className="mx-auto mb-4 text-yellow-300 animate-bounce w-16 h-16" />
-                  <h2 className="text-3xl font-bold mb-2">จบการทดสอบแล้ว!</h2>
-                  <div className="bg-white/10 max-w-sm mx-auto p-3 rounded-2xl border border-white/10 mb-4 text-sm">
-                    <p className="font-semibold text-pink-300">รหัสผู้เข้าเรียน:</p>
-                    <p className="text-lg font-bold">{studentId} - {studentName} {studentLastName}</p>
+              <div className="flex flex-col w-full my-4 pb-12 animate-fade-in">
+                
+                {/* SCORE CARD */}
+                <div className="bg-white/10 backdrop-blur-lg rounded-3xl p-6 sm:p-8 text-center text-white border border-white/20 shadow-2xl mb-6">
+                  <Icon name="award" className="mx-auto mb-4 text-yellow-300 animate-bounce w-14 h-14" />
+                  <h2 className="text-2xl sm:text-3xl font-bold mb-2">จบการทดสอบแล้ว!</h2>
+                  
+                  <div className="bg-white/10 max-w-xs mx-auto p-3 rounded-2xl border border-white/10 mb-4 text-xs sm:text-sm">
+                    <p className="font-semibold text-pink-300 text-xs">ผู้เข้าเรียน:</p>
+                    <p className="text-base font-bold truncate">{studentId}</p>
+                    <p className="text-xs text-indigo-100 truncate">{studentName} {studentLastName}</p>
                   </div>
-                  <p className="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-orange-400 my-4">
-                    {score} / {questionsData.length} คะแนน ({percentage}%)
+                  
+                  <p className="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-orange-400 my-4">
+                    {score} / {questionsData.length} คะแนน
                   </p>
-                  <p className="text-xl mb-4">{message}</p>
+                  <p className="text-xs sm:text-sm font-semibold bg-white/10 py-1.5 px-3 rounded-full inline-block mb-4 text-indigo-200">
+                    คิดเป็นร้อยละ {percentage}%
+                  </p>
+                  
+                  <p className="text-base sm:text-lg mb-6 font-medium leading-relaxed">{message}</p>
                   
                   <div className="flex justify-center gap-3">
                     <button 
                       onClick={startGame}
-                      className="inline-flex items-center bg-white text-indigo-600 font-bold py-2.5 px-6 rounded-full hover:bg-gray-100 transition-all shadow-md transform hover:scale-105"
+                      className="inline-flex items-center justify-center bg-white text-indigo-900 font-bold py-2.5 px-6 rounded-full hover:bg-gray-100 active:scale-95 transition-all shadow-md text-sm min-h-[48px]"
                     >
-                      <Icon name="rotate-ccw" className="mr-2 w-5 h-5" /> ทำแบบทดสอบใหม่
+                      <Icon name="rotate-ccw" className="mr-2 w-4 h-4 text-indigo-900" /> ทำแบบทดสอบใหม่
                     </button>
                   </div>
                 </div>
 
-                {/* --- ส่วนสถานะการส่งข้อมูลเข้า Google Sheets อัตโนมัติ --- */}
-                <div className="bg-gradient-to-br from-emerald-950 to-teal-950/90 backdrop-blur-md border border-emerald-500/30 rounded-3xl p-6 md:p-8 shadow-2xl mb-8 text-white animate-fade-in-up">
-                  <div className="flex items-center gap-3 mb-2">
-                    <Icon name="file-spreadsheet" className="text-emerald-400 w-7 h-7" />
-                    <h3 className="text-xl font-extrabold text-emerald-400">
+                {/* GOOGLE SHEETS LIVE DATA FEEDBACK */}
+                <div className="bg-gradient-to-br from-emerald-950 to-teal-950/90 backdrop-blur-md border border-emerald-500/30 rounded-3xl p-5 sm:p-6 shadow-2xl mb-6 text-white animate-fade-in-up">
+                  <div className="flex items-center gap-2.5 mb-3">
+                    <Icon name="file-spreadsheet" className="text-emerald-400 w-6 h-6 flex-shrink-0" />
+                    <h3 className="text-lg sm:text-xl font-extrabold text-emerald-400">
                       สถานะการบันทึกคะแนน
                     </h3>
                   </div>
                   
-                  <div className="bg-slate-900/50 rounded-xl p-4 border border-white/10 mt-4">
+                  <div className="bg-slate-900/60 rounded-xl p-4 border border-white/10 mt-3 text-xs sm:text-sm">
                     {sheetLoading ? (
                       <div className="flex items-center gap-3 text-emerald-300">
-                        <Icon name="loader" className="animate-spin text-emerald-300 w-6 h-6" />
-                        <span className="font-semibold">กำลังส่งคะแนนของคุณเข้าสู่ระบบอัตโนมัติ...</span>
+                        <Icon name="loader" className="animate-spin text-emerald-300 w-5 h-5 flex-shrink-0" />
+                        <span className="font-semibold">กำลังเชื่อมโยงคลาวด์และส่งรายงานแบบเรียลไทม์...</span>
                       </div>
                     ) : sheetSuccess ? (
-                      <div className="flex flex-col gap-2 text-emerald-300">
-                        <div className="flex items-center gap-3">
-                          <Icon name="check-circle" className="text-emerald-400 w-6 h-6" />
-                          <span className="font-bold text-lg">บันทึกคะแนนสำเร็จ! 🎉</span>
+                      <div className="flex flex-col gap-1.5 text-emerald-300">
+                        <div className="flex items-center gap-2">
+                          <Icon name="check-circle" className="text-emerald-400 w-5 h-5 flex-shrink-0" />
+                          <span className="font-bold text-base">ส่งและบันทึกคะแนนสำเร็จ! 🎉</span>
                         </div>
-                        <p className="text-sm opacity-80 ml-9">ผลสอบของคุณถูกส่งไปยัง Google Sheet เรียบร้อยแล้ว</p>
+                        <p className="text-xs opacity-85 ml-7">คะแนนของคุณถูกบันทึกในฐานระบบวิชาการเรียนของอาจารย์แล้วเรียบร้อย</p>
                       </div>
                     ) : sheetError ? (
                       <div className="flex flex-col gap-2 text-rose-300">
-                        <div className="flex items-center gap-3">
-                          <Icon name="x-circle" className="text-rose-400 w-6 h-6" />
-                          <span className="font-bold text-lg">เกิดข้อผิดพลาดในการส่งคะแนน</span>
+                        <div className="flex items-center gap-2">
+                          <Icon name="x-circle" className="text-rose-400 w-5 h-5 flex-shrink-0" />
+                          <span className="font-bold text-base">เกิดข้อผิดพลาดในการส่งข้อมูล</span>
                         </div>
-                        <p className="text-sm opacity-80 ml-9">{sheetError}</p>
+                        <p className="text-xs opacity-85 ml-7">{sheetError}</p>
                         <button 
                           onClick={handleSendToGoogleSheet}
-                          className="mt-2 ml-9 bg-rose-600 hover:bg-rose-700 text-white text-sm py-1.5 px-4 rounded-full w-max transition-colors"
+                          className="mt-1 ml-7 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs py-2 px-4 rounded-full w-max transition-colors min-h-[40px] flex items-center"
                         >
                           ลองส่งใหม่อีกครั้ง
                         </button>
@@ -879,56 +902,60 @@
                   </div>
                 </div>
 
-                {/* ฟีเจอร์ AI ✨ เครื่องวิเคราะห์จำลองสุขภาพการเงินส่วนบุคคล */}
-                <div className="bg-indigo-950/80 backdrop-blur-md border border-pink-500/30 rounded-3xl p-6 md:p-8 shadow-2xl mb-8 text-white animate-fade-in-up">
-                  <div className="flex items-center gap-2 mb-4 text-pink-400">
-                    <Icon name="sparkles" className="animate-pulse w-7 h-7" />
-                    <h3 className="text-2xl font-extrabold">
+                {/* AI SIMULATION & RECOMMENDATION ENGINE */}
+                <div className="bg-indigo-950/85 backdrop-blur-md border border-pink-500/30 rounded-3xl p-5 sm:p-6 shadow-2xl mb-6 text-white animate-fade-in-up">
+                  <div className="flex items-center gap-2 mb-3 text-pink-400">
+                    <Icon name="sparkles" className="animate-pulse w-6 h-6 flex-shrink-0" />
+                    <h3 className="text-lg sm:text-xl font-extrabold">
                       ✨ จำลองวางแผนการเงินกับ AI
                     </h3>
                   </div>
-                  <p className="text-slate-200 text-sm md:text-base mb-6 font-light">
+                  <p className="text-slate-300 text-xs sm:text-sm mb-5 font-light leading-relaxed">
                     ลองกรอกรายได้และทรัพย์สินจำลองของคุณด้านล่าง เพื่อให้ AI วิเคราะห์สถิติตามหลัการของ 'บทที่ 2: งบการเงินส่วนบุคคล' และออกแบบแผนพัฒนาการเงินเฉพาะตัวคุณ!
                   </p>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 text-gray-800">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5 text-gray-800">
                     <div>
-                      <label className="block text-slate-300 text-xs font-semibold mb-1.5">รายได้ต่อเดือน (กระแสเงินสดรับคงที่ + ผันแปร)</label>
+                      <label className="block text-slate-300 text-xs font-semibold mb-1">รายได้ต่อเดือน (บาท)</label>
                       <input 
-                        type="number" 
+                        type="text" 
+                        inputMode="numeric"
                         value={monthlyIncome} 
                         onChange={(e) => setMonthlyIncome(e.target.value)} 
-                        className="w-full bg-slate-900 border border-slate-700 text-white rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-pink-500"
+                        className="w-full bg-slate-900 border border-slate-700 text-white rounded-xl p-2.5 focus:outline-none focus:ring-2 focus:ring-pink-500 text-base"
                         placeholder="เช่น 30000"
                       />
                     </div>
                     <div>
-                      <label className="block text-slate-300 text-xs font-semibold mb-1.5">รายจ่ายต่อเดือน (รายจ่ายคงที่ + ผันแปร)</label>
+                      <label className="block text-slate-300 text-xs font-semibold mb-1">รายจ่ายต่อเดือน (บาท)</label>
                       <input 
-                        type="number" 
+                        type="text" 
+                        inputMode="numeric"
                         value={monthlyExpense} 
                         onChange={(e) => setMonthlyExpense(e.target.value)} 
-                        className="w-full bg-slate-900 border border-slate-700 text-white rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-pink-500"
+                        className="w-full bg-slate-900 border border-slate-700 text-white rounded-xl p-2.5 focus:outline-none focus:ring-2 focus:ring-pink-500 text-base"
                         placeholder="เช่น 20000"
                       />
                     </div>
                     <div>
-                      <label className="block text-slate-300 text-xs font-semibold mb-1.5">มูลค่าสินทรัพย์ทั้งหมด (เงินฝาก รถ บ้าน ทอง หุ้น ฯลฯ)</label>
+                      <label className="block text-slate-300 text-xs font-semibold mb-1">มูลค่าสินทรัพย์ทั้งหมด (บาท)</label>
                       <input 
-                        type="number" 
+                        type="text" 
+                        inputMode="numeric"
                         value={totalAssets} 
                         onChange={(e) => setTotalAssets(e.target.value)} 
-                        className="w-full bg-slate-900 border border-slate-700 text-white rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-pink-500"
+                        className="w-full bg-slate-900 border border-slate-700 text-white rounded-xl p-2.5 focus:outline-none focus:ring-2 focus:ring-pink-500 text-base"
                         placeholder="เช่น 150000"
                       />
                     </div>
                     <div>
-                      <label className="block text-slate-300 text-xs font-semibold mb-1.5">หนี้สินทั้งหมดที่มี (หนี้บ้าน หนี้รถ บัตรเครดิต ฯลฯ)</label>
+                      <label className="block text-slate-300 text-xs font-semibold mb-1">หนี้สินทั้งหมดที่มี (บาท)</label>
                       <input 
-                        type="number" 
+                        type="text" 
+                        inputMode="numeric"
                         value={totalDebt} 
                         onChange={(e) => setTotalDebt(e.target.value)} 
-                        className="w-full bg-slate-900 border border-slate-700 text-white rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-pink-500"
+                        className="w-full bg-slate-900 border border-slate-700 text-white rounded-xl p-2.5 focus:outline-none focus:ring-2 focus:ring-pink-500 text-base"
                         placeholder="เช่น 50000"
                       />
                     </div>
@@ -937,12 +964,12 @@
                   <button
                     onClick={handleFinancialAnalysis}
                     disabled={analysisLoading}
-                    className="w-full bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-500 hover:from-pink-600 hover:to-indigo-600 text-white font-extrabold py-3.5 px-6 rounded-full shadow-lg transition-all transform active:scale-95 flex items-center justify-center gap-2"
+                    className="w-full bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-500 hover:from-pink-600 hover:to-indigo-600 text-white font-extrabold py-3 px-6 rounded-full shadow-lg transition-all transform active:scale-95 flex items-center justify-center gap-2 min-h-[48px] text-sm sm:text-base"
                   >
                     {analysisLoading ? (
                       <>
                         <Icon name="loader" className="animate-spin w-5 h-5" />
-                        <span>กำลังส่งให้ AI ประเมินอย่างละเอียด...</span>
+                        <span>กำลังประมวลผลระบบแผนการเงิน...</span>
                       </>
                     ) : (
                       <>
@@ -953,39 +980,39 @@
                   </button>
 
                   {analysisResult && (
-                    <div className="mt-6 bg-slate-900/80 rounded-2xl p-6 border border-pink-500/30 text-slate-100 whitespace-pre-line leading-relaxed text-sm md:text-base animate-fade-in-up">
-                      <h4 className="text-pink-400 font-bold mb-3 flex items-center gap-1.5">
-                        <Icon name="brain" className="w-5 h-5" /> รายงานสุขภาพการเงินจาก Gemini AI
+                    <div className="mt-5 bg-slate-900/80 rounded-2xl p-5 border border-pink-500/30 text-slate-200 whitespace-pre-line leading-relaxed text-xs sm:text-sm animate-fade-in-up shadow-inner font-light">
+                      <h4 className="text-pink-400 font-bold mb-3 flex items-center gap-1.5 text-sm sm:text-base">
+                        <Icon name="brain" className="w-5 h-5 text-pink-400" /> รายงานสุขภาพการเงินจาก Gemini AI
                       </h4>
                       {analysisResult}
                     </div>
                   )}
                 </div>
 
-                {/* ส่วนสรุปความรู้จากบทเรียน */}
-                <div className="bg-white rounded-3xl p-6 md:p-8 shadow-2xl text-gray-800 text-left">
-                  <h3 className="text-2xl font-extrabold text-indigo-700 mb-6 border-b-2 border-indigo-100 pb-4 flex items-center gap-2">
-                    <Icon name="book-open" className="text-indigo-600 w-7 h-7" /> สรุปความรู้: บทที่ 2 งบการเงินส่วนบุคคล
+                {/* TEXT-BASED LESSON SUMMARY CARD */}
+                <div className="bg-white rounded-3xl p-5 sm:p-7 shadow-2xl text-gray-800 text-left border border-indigo-100">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-indigo-700 mb-5 border-b border-indigo-100 pb-3 flex items-center gap-2">
+                    <Icon name="book-open" className="text-indigo-600 w-5 h-5 flex-shrink-0" /> สรุปความรู้: บทที่ 2 งบการเงินส่วนบุคคล
                   </h3>
                   
-                  <div className="space-y-6">
+                  <div className="space-y-5 text-xs sm:text-sm">
                     <div>
-                      <h4 className="font-bold text-lg text-pink-600 flex items-center">
-                        <span className="bg-pink-100 p-2 rounded-lg mr-2">1</span> 
+                      <h4 className="font-bold text-sm sm:text-base text-pink-600 flex items-center">
+                        <span className="bg-pink-100 text-pink-600 w-6 h-6 rounded-lg mr-2 flex items-center justify-center font-bold text-xs flex-shrink-0">1</span> 
                         หัวใจของการทำงบการเงิน
                       </h4>
-                      <p className="mt-2 text-gray-600 pl-10 leading-relaxed">
-                        ทำเพื่อให้เรา <strong>"รู้สถานะของตัวเอง"</strong> เป็นเหมือน GPS นำทางให้เรารู้ว่าตอนนี้มีเงินเท่าไหร่ เป็นหนี้เท่าไหร่ เพื่อใชวางแผนแก้ไขและพัฒนาไปสู่เป้าหมายทางการเงินได้ถูกต้อง
+                      <p className="mt-1.5 text-gray-600 pl-8 leading-relaxed font-light">
+                        ทำเพื่อให้เรา <strong>"รู้สถานะของตัวเอง"</strong> เป็นเหมือน GPS นำทางให้เรารู้ว่าตอนนี้มีเงินเท่าไหร่ เป็นหนี้เท่าไหร่ เพื่อใช้วางแผนแก้ไขและพัฒนาไปสู่เป้าหมายทางการเงินได้ถูกต้อง
                       </p>
                     </div>
 
                     <div>
-                      <h4 className="font-bold text-lg text-blue-600 flex items-center">
-                        <span className="bg-blue-100 p-2 rounded-lg mr-2">2</span> 
+                      <h4 className="font-bold text-sm sm:text-base text-blue-600 flex items-center">
+                        <span className="bg-blue-100 text-blue-600 w-6 h-6 rounded-lg mr-2 flex items-center justify-center font-bold text-xs flex-shrink-0">2</span> 
                         งบแสดงฐานะการเงิน (ภาพนิ่งความมั่งคั่ง)
                       </h4>
-                      <p className="mt-2 text-gray-600 pl-10 leading-relaxed">
-                        บอกว่า "ณ วันนี้" เรามีค่าแคไหน สมการคือ <strong>สินทรัพย์ = หนี้สิน + ความมั่งคั่งสุทธิ</strong><br/>
+                      <p className="mt-1.5 text-gray-600 pl-8 leading-relaxed font-light">
+                        บอกว่า "ณ วันนี้" เรามีค่าแค่ไหน สมการคือ <strong>สินทรัพย์ = หนี้สิน + ความมั่งคั่งสุทธิ</strong><br/>
                         • <strong>สินทรัพย์:</strong> ต้องบันทึกด้วย "ราคาตลาดปัจจุบัน" (Market Value)<br/>
                         • <strong>สภาพคล่อง:</strong> เงินสดและเงินฝากมีสภาพคล่องสูงสุด เปลี่ยนเป็นของได้ทันที<br/>
                         • <strong>อันตราย:</strong> ถ้าหนี้สิน &gt; สินทรัพย์ = ความมั่งคั่งติดลบ เรียกว่าล้มละลาย (Insolvency)
@@ -993,11 +1020,11 @@
                     </div>
 
                     <div>
-                      <h4 className="font-bold text-lg text-green-600 flex items-center">
-                        <span className="bg-green-100 p-2 rounded-lg mr-2">3</span> 
+                      <h4 className="font-bold text-sm sm:text-base text-green-600 flex items-center">
+                        <span className="bg-green-100 text-green-600 w-6 h-6 rounded-lg mr-2 flex items-center justify-center font-bold text-xs flex-shrink-0">3</span> 
                         งบกระแสเงินสด (วิดีโอพฤติกรรม)
                       </h4>
-                      <p className="mt-2 text-gray-600 pl-10 leading-relaxed">
+                      <p className="mt-1.5 text-gray-600 pl-8 leading-relaxed font-light">
                         บอกว่า "ในช่วงเวลาหนึ่ง" เรามีนิสัยใช้เงินอย่างไร<br/>
                         • <strong>รับ (Inflow):</strong> เงินเดือน โบนัส<br/>
                         • <strong>จ่ายคงที่ (Fixed Outflow):</strong> ค่าผ่อนบ้าน ผ่อนรถ (เป็นรายจ่ายที่ลดยากมาก)<br/>
@@ -1007,8 +1034,8 @@
                     </div>
 
                     <div className="bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded-r-lg mt-6">
-                      <h4 className="font-bold text-indigo-800 text-lg">💡 กฎเหล็กสู่ความรวย: "Pay Yourself First"</h4>
-                      <p className="text-indigo-700 mt-1">
+                      <h4 className="font-bold text-indigo-900 text-sm sm:text-base">💡 กฎเหล็กสู่ความรวย: "Pay Yourself First"</h4>
+                      <p className="text-indigo-800 mt-1 font-light text-xs sm:text-sm leading-relaxed">
                         จง <strong>"ออมและลงทุน" ก่อน</strong> ที่จะนำเงินไปใช้จ่ายเสมอ ทันทีที่เงินเดือนออก หักเข้าบัญชีเงินออมเลย! นี่คือเคล็ดลับพื้นฐานที่สุดของคนรวย
                       </p>
                     </div>
@@ -1018,50 +1045,55 @@
             )}
           </div>
 
-          {/* AI Explanation Modal */}
+          {/* SCREEN 4: AI Explanation Modal Overlay */}
           {showAiModal && (
-            <div className="fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center p-4 z-50 animate-fade-in">
-              <div className="bg-gradient-to-br from-slate-950 to-indigo-950 rounded-3xl p-6 max-w-lg w-full border border-pink-500/30 max-h-[85vh] overflow-y-auto flex flex-col shadow-2xl">
-                <div className="flex justify-between items-center border-b border-white/10 pb-3 mb-4">
-                  <div className="flex items-center gap-2 text-pink-400 font-bold">
-                    <Icon name="brain" className="text-pink-400 w-6 h-6" />
+            <div className="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 z-50 animate-fade-in">
+              <div className="bg-gradient-to-br from-slate-950 to-indigo-950 rounded-3xl p-5 sm:p-6 max-w-md w-full border border-pink-500/30 max-h-[85vh] overflow-y-auto flex flex-col shadow-2xl">
+                
+                {/* Modal Title Header */}
+                <div className="flex justify-between items-center border-b border-white/10 pb-3 mb-4 flex-shrink-0">
+                  <div className="flex items-center gap-2 text-pink-400 font-bold text-sm sm:text-base">
+                    <Icon name="brain" className="text-pink-400 w-5 h-5 animate-pulse" />
                     <span>✨ คำอธิบายพิเศษโดย AI</span>
                   </div>
                   <button 
                     onClick={() => setShowAiModal(false)}
-                    className="text-gray-400 hover:text-white font-bold text-lg"
+                    className="text-gray-400 hover:text-white font-bold text-xl min-w-[36px] min-h-[36px] flex items-center justify-center active:scale-90"
+                    aria-label="Close Modal"
                   >
                     ✕
                   </button>
                 </div>
 
+                {/* Modal Dynamic Message Body */}
                 <div className="flex-1 overflow-y-auto pr-1">
                   {aiLoading ? (
                     <div className="flex flex-col items-center justify-center py-12 text-gray-300">
-                      <Icon name="loader" className="animate-spin text-pink-500 mb-4 w-9 h-9" />
-                      <p className="animate-pulse">กำลังประมวลผลคำอธิบายสุดล้ำจาก Gemini...</p>
+                      <Icon name="loader" className="animate-spin text-pink-500 mb-4 w-10 h-10" />
+                      <p className="animate-pulse text-xs sm:text-sm text-center">กำลังประมวลผลคำอธิบายสุดล้ำจาก Gemini...</p>
                     </div>
                   ) : aiError ? (
-                    <div className="bg-red-900/40 p-4 rounded-xl text-red-200 border border-red-500/50">
+                    <div className="bg-red-900/40 p-4 rounded-xl text-red-200 border border-red-500/50 text-xs sm:text-sm">
                       <p>{aiError}</p>
                       <button 
                         onClick={handleAiDeepDive}
-                        className="mt-3 bg-red-600 hover:bg-red-700 text-white py-1.5 px-4 rounded-lg font-medium text-sm"
+                        className="mt-3 bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-lg font-bold text-xs min-h-[40px] flex items-center justify-center active:scale-95"
                       >
                         ลองใหม่อีกครั้ง
                       </button>
                     </div>
                   ) : (
-                    <div className="text-slate-100 space-y-4 text-base leading-relaxed whitespace-pre-line">
+                    <div className="text-slate-100 space-y-4 text-xs sm:text-sm leading-relaxed whitespace-pre-line font-light">
                       {aiResponse}
                     </div>
                   )}
                 </div>
 
-                <div className="mt-6 border-t border-white/10 pt-4 flex justify-end">
+                {/* Modal Footer Controls */}
+                <div className="mt-5 border-t border-white/10 pt-4 flex justify-end flex-shrink-0">
                   <button
                     onClick={() => setShowAiModal(false)}
-                    className="bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-6 rounded-full text-sm transition-colors"
+                    className="bg-pink-500 hover:bg-pink-600 text-white font-bold py-2.5 px-6 rounded-full text-xs sm:text-sm transition-colors active:scale-95 min-h-[40px]"
                   >
                     เข้าใจแล้ว! ไปเล่นต่อ
                   </button>
